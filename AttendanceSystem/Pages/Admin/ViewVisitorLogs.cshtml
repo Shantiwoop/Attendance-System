@@ -1,0 +1,158 @@
+﻿@page
+@model AttendanceSystem.Pages.Admin.ViewVisitorLogsModel
+@{
+    ViewData["Title"] = "Visitor Logs";
+}
+<a href="javascript:history.back()" class="back-btn">
+    <img src="~/image/869fd952-e1b2-480f-b85e-0fdf9eba9468.jpg" alt="Back" class="back-icon" /> Back
+</a>
+<div class="visitor-logs-container">
+    <h2 class="page-title">Visitor Logs</h2>
+
+    <div class="logs-card">
+        <table class="logs-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Purpose</th>
+                    <th>Visit Date</th>
+                    <th>Viewed At</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model.VisitorLogs)
+                {
+                    <tr>
+                        <td>@log.Visitors.FullName</td>
+                        <td>@log.Visitors.Purpose</td>
+                        <td>@log.Visitors.VisitDate.ToString("g")</td>
+                        <td>@log.ViewedAt.ToString("g")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .dashboard-container {
+        max-width: 800px;
+        margin: 60px auto;
+        text-align: center;
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        padding: 0 20px;
+        /* Key Change: Allows the back button to be absolutely positioned relative to the viewport/page */
+        position: relative;
+    }
+
+    /* Move back button out of the main flow and position it to the top-left */
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #0b1a2e;
+        background: #f0f4f8;
+        border-radius: 8px;
+        border: 1px solid #d1d9e0;
+        transition: 0.3s;
+        /* ABSOLUTE POSITIONING to move it to the top-left corner */
+        position: absolute;
+        top: -40px; /* Adjust height above the container */
+        left: 0;
+        margin-bottom: 0; /* Remove margin-bottom that was pushing the title down */
+    }
+
+        .back-btn:hover {
+            background: #13284a;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+    .back-icon {
+        width: 20px;
+        height: 20px;
+    }
+    /* Page Background */
+    body {
+        background: #f0f4f8;
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Container */
+    .visitor-logs-container {
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0b1a2e;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    /* Card */
+    .logs-card {
+        background: white;
+        padding: 25px 20px;
+        border-radius: 12px;
+        border: 1px solid #d1d9e0;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        overflow-x: auto;
+    }
+
+    /* Table */
+    .logs-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1rem;
+        min-width: 600px;
+    }
+
+        .logs-table th, .logs-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e1e5ea;
+        }
+
+        .logs-table th {
+            background: #0b1a2e;
+            color: white;
+            font-weight: 600;
+        }
+
+        .logs-table tbody tr {
+            transition: 0.3s;
+        }
+
+            .logs-table tbody tr:hover {
+                background: #f0f4f8;
+                transform: translateX(2px);
+            }
+
+    /* Responsive */
+    @@media (max-width: 600px) {
+        .logs-card
+
+    {
+        padding: 15px 10px;
+    }
+
+    .logs-table th, .logs-table td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+
+    }
+</style>

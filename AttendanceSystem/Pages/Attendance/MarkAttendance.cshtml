@@ -1,0 +1,124 @@
+﻿@page
+@model AttendanceSystem.Pages.Attendance.MarkAttendanceModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<h1 class="text-center text-primary">Student Attendance</h1>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-info mt-3">@Model.Message</div>
+}
+
+<section class="mt-4">
+    <h3>Add New Student</h3>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <form method="post" asp-page-handler="AddStudent">
+        <div class="row">
+            <div class="col-md-3">
+                <label asp-for="NewStudent.StudentNumber" class="form-label">Student Number</label>
+                <input asp-for="NewStudent.StudentNumber" class="form-control" required />
+                <span asp-validation-for="NewStudent.StudentNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-5">
+                <label asp-for="NewStudent.FullName" class="form-label">Full Name</label>
+                <input asp-for="NewStudent.FullName" class="form-control" required />
+                <span asp-validation-for="NewStudent.FullName" class="text-danger"></span>
+            </div>
+            <div class="col-md-2 align-self-end">
+                <button type="submit" class="btn btn-success w-100">Add Student</button>
+            </div>
+        </div>
+    </form>
+</section>
+
+<hr class="my-4" />
+
+<section>
+    <h3>Mark Attendance</h3>
+
+    @if (!Model.Students.Any())
+    {
+        <p class="text-muted">No students found. Add a student above first.</p>
+    }
+    else
+    {
+        <form method="post" asp-page-handler="SaveAttendance">
+            <table class="table table-bordered table-hover mt-3">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Student Number</th>
+                        <th>Full Name</th>
+                        <th>Status</th>
+                        <th style="width: 160px;">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var s in Model.Students)
+                    {
+                        <tr>
+                            <td>@s.StudentNumber</td>
+                            <td>@s.FullName</td>
+                            <td>
+                                <select class="form-select" name="AttendanceStatuses[@s.StudentId]">
+                                    <option value="">-- Select --</option>
+                                    <option value="Present">Present</option>
+                                    <option value="Absent">Absent</option>
+                                </select>
+                            </td>
+                            <td>
+                                <a class="btn btn-warning btn-sm" href="/Attendance/Edit?id=@s.StudentId">Edit</a>
+                                <a class="btn btn-danger btn-sm" href="/Attendance/Delete?id=@s.StudentId">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+            <button type="submit" class="btn btn-primary mt-2">Save Attendance</button>
+        </form>
+    }
+</section>
+
+<hr class="my-4" />
+
+<section>
+    <h3>Saved Attendance Records (Today)</h3>
+
+    @if (!Model.AttendanceRecords.Any())
+    {
+        <p class="text-muted">No attendance has been saved for today.</p>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped mt-3">
+            <thead class="table-secondary">
+                <tr>
+                    <th>Student Number</th>
+                    <th>Full Name</th>
+                    <th>Status</th>
+                    <th>Date/Time Recorded</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var record in Model.AttendanceRecords)
+                {
+                    <tr>
+                        <td>@(record.Student?.StudentNumber ?? "N/A")</td>
+                        <td>@(record.Student?.FullName ?? "N/A")</td>
+                        <td>@record.Status</td>
+                        <td>@record.Date.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

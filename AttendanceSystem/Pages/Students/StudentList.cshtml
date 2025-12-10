@@ -1,0 +1,188 @@
+﻿@page
+@model AttendanceSystem.Pages.Students.StudentsListModel
+@{
+    ViewData["Title"] = "Student List";
+}
+
+<style>
+    /* Page Background */
+    body {
+        background: #f0f4f8;
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Container */
+    .student-list-container {
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    /* Card */
+    .student-list-card {
+        background: white;
+        padding: 30px 25px;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        border: 1px solid #d1d9e0;
+    }
+
+    /* Header */
+    .student-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+        .student-header h1 {
+            font-size: 2rem;
+            color: #0b1a2e;
+            margin: 0;
+        }
+
+    /* Search Form */
+    .search-form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+
+    .search-input {
+        padding: 10px 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        outline: none;
+        width: 200px;
+        transition: 0.3s;
+    }
+
+        .search-input:focus {
+            border-color: #0b1a2e;
+            box-shadow: 0 0 5px rgba(11, 26, 46, 0.3);
+        }
+
+    .search-btn {
+        padding: 10px 20px;
+        background: #0b1a2e;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .search-btn:hover {
+            background: #13284a;
+        }
+
+    .attendance-btn {
+        padding: 10px 20px;
+        background: #c89b3c;
+        color: #1a1a1a;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .attendance-btn:hover {
+            background: #b78b35;
+            color: #fff;
+        }
+
+    /* Table Styling */
+    .student-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1rem;
+    }
+
+        .student-table th,
+        .student-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e1e5ea;
+            text-align: left;
+        }
+
+        .student-table th {
+            background: #0b1a2e;
+            color: white;
+            font-weight: 600;
+        }
+
+        .student-table tbody tr {
+            transition: 0.3s;
+        }
+
+            .student-table tbody tr:hover {
+                background: #f0f4f8;
+                transform: translateX(3px);
+            }
+
+    /* Responsive */
+    @@media (max-width: 600px) {
+        .student-header
+
+    {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .search-form {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .search-btn, .attendance-btn {
+        width: 100%;
+    }
+
+    }
+</style>
+<div class="student-list-container">
+    <div class="student-list-card">
+
+        <!-- Header and Search -->
+        <div class="student-header">
+            <h1>Student List</h1>
+            <form method="get" class="search-form">
+                <input type="text" name="searchTerm" class="search-input"
+                       placeholder="Search student..." value="@Model.SearchTerm" />
+                <button type="submit" class="btn search-btn">Search</button>
+                <a class="btn attendance-btn" href="/Students/Create">Attendance</a>
+            </form>
+        </div>
+
+        <!-- Student Table -->
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>Student Number</th>
+                    <th>Full Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model.Students)
+                {
+                    <tr>
+                        <td>@s.StudentNumber</td>
+                        <td>@s.FullName</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>

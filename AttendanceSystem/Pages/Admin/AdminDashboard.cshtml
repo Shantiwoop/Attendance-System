@@ -1,0 +1,184 @@
+﻿@page
+@model AttendanceSystem.Pages.Admin.AdminDashboardModel
+{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="dashboard-container">
+
+    <a href="javascript:history.back()" class="back-btn">
+        <img src="~/image/869fd952-e1b2-480f-b85e-0fdf9eba9468.jpg" alt="Back" class="back-icon" /> Back
+    </a>
+
+    <h2 class="dashboard-title">Admin Dashboard</h2>
+
+    <div class="dashboard-card">
+        <h3 class="card-title">Attendance</h3>
+        <p class="card-desc">Quickly mark student attendance for today.</p>
+        <a asp-page="/Attendance/MarkAttendance" class="admin-btn primary-btn">
+            <span class="btn-icon">📝</span> Mark Attendance
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <h3 class="card-title">Visitors</h3>
+        <p class="card-desc">Check visitor logs and monitor entries.</p>
+        <a asp-page="/Visitors/ViewVisitorLogs" class="admin-btn secondary-btn">
+            <span class="btn-icon">📋</span> View Visitor Logs
+        </a>
+    </div>
+</div>
+
+<style>
+    /* ------------------------------------------- */
+    /* UPDATED: Positioning for Back Button */
+    /* ------------------------------------------- */
+    .dashboard-container {
+        max-width: 800px;
+        margin: 60px auto;
+        text-align: center;
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        padding: 0 20px;
+        /* Key Change: Allows the back button to be absolutely positioned relative to the viewport/page */
+        position: relative;
+    }
+
+    /* Move back button out of the main flow and position it to the top-left */
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #0b1a2e;
+        background: #f0f4f8;
+        border-radius: 8px;
+        border: 1px solid #d1d9e0;
+        transition: 0.3s;
+        position: absolute;
+        top: -10px; /* brought DOWN */
+        left: 0; /* nudged RIGHT */
+    }
+
+
+        .back-btn:hover {
+            background: #13284a;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+    .back-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* ------------------------------------------- */
+    /* EXISTING STYLES (Unchanged) */
+    /* ------------------------------------------- */
+
+    .dashboard-title {
+        color: #12263f;
+        font-weight: 800;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 2.5rem;
+    }
+
+    .dashboard-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 16px;
+        border: 1px solid #d1d9e0;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition: 0.3s ease-in-out;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+    .card-title {
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #0b1a2e;
+    }
+
+    .card-desc {
+        font-size: 1rem;
+        color: #4a5568;
+        margin-bottom: 25px;
+    }
+
+    .admin-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: 0.3s ease-in-out;
+    }
+
+    .btn-icon {
+        font-size: 1.3rem;
+    }
+
+    .primary-btn {
+        background: #0b1a2e;
+        color: white;
+        border: 2px solid #0b1a2e;
+    }
+
+        .primary-btn:hover {
+            background: #13284a;
+            border-color: #13284a;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+        }
+
+    .secondary-btn {
+        background: #c89b3c;
+        color: #1a1a1a;
+        border: 2px solid #b78b35;
+    }
+
+        .secondary-btn:hover {
+            background: #b78b35;
+            border-color: #a27a2e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+        }
+
+    /* ------------------------------------------- */
+    /* MEDIA QUERIES (Updated) */
+    /* ------------------------------------------- */
+    @@media (max-width: 600px) {
+        .admin-btn {
+            width: 100%;
+            justify-content: center;
+        }
+        /* Adjust back button for smaller screens */
+        .back-btn {
+            position: relative; /* Make it flow normally again on mobile */
+            top: auto;
+            left: auto;
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 20px; /* Add some space below it */
+        }
+        /* Add margin to the title when the back button is positioned normally */
+        .dashboard-title {
+            margin-top: 20px;
+        }
+    }
+</style>

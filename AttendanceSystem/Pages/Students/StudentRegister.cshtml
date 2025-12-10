@@ -1,0 +1,180 @@
+﻿@page
+@model AttendanceSystem.Pages.Students.StudentRegisterModel
+@{
+    ViewData["Title"] = "Student Register";
+}
+<style>
+    /* Page Background */
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(rgba(0, 100, 0, 0.6), rgba(144, 238, 144, 0.6)), url('/image/cdm.jpg') no-repeat center center fixed;
+        background-size: cover;
+        margin-top: 100px;
+    }
+
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* Container */
+    .register-container {
+        max-width: 450px;
+        margin: 60px auto;
+        padding: 30px 25px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+        border: 1px solid #d1d9e0;
+    }
+
+    /* Title */
+    .register-title {
+        text-align: center;
+        color: #0b1a2e;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    /* Form Groups */
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0b1a2e;
+        }
+
+    .form-control {
+        padding: 10px 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        outline: none;
+        transition: 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: #0b1a2e;
+            box-shadow: 0 0 5px rgba(11, 26, 46, 0.3);
+        }
+
+    /* Register Button */
+    .register-btn {
+        width: 100%;
+        padding: 12px 0;
+        background: #0b1a2e;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .register-btn:hover {
+            background: #13284a;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+    /* Success Message */
+    .register-message {
+        margin-top: 20px;
+        text-align: center;
+        color: green;
+        font-weight: 600;
+    }
+
+        .register-message a {
+            color: #0b1a2e;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+            .register-message a:hover {
+                text-decoration: underline;
+                color: #13284a;
+            }
+
+    /* Responsive */
+    @@media (max-width: 500px) {
+        .register-container {
+            padding: 20px;
+            margin: 40px 15px;
+        }
+    }
+</style>
+<div class="register-container">
+    <h2 class="register-title">Student Registration</h2>
+
+    <form method="post" class="register-form" autocomplete="off">
+        <!-- Full Name -->
+        <div class="form-group">
+            <label>Full Name</label>
+            <input asp-for="Input.FullName"
+                   class="form-control"
+                   placeholder="Enter your full name"
+                   autocomplete="off" />
+            <span asp-validation-for="Input.FullName" class="text-danger"></span>
+        </div>
+
+        <!-- Email / Username -->
+        <div class="form-group">
+            <label>Email or Username</label>
+            <input asp-for="Input.Email"
+                   type="text"
+                   class="form-control"
+                   placeholder="Enter your email or username"
+                   autocomplete="new-password"
+                   autocorrect="off"
+                   autocapitalize="none"
+                   spellcheck="false" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <!-- Student Number -->
+        <div class="form-group">
+            <label>Student Number</label>
+            <input asp-for="Input.StudentNumber"
+                   class="form-control"
+                   placeholder="Enter your student number"
+                   autocomplete="off" />
+            <span asp-validation-for="Input.StudentNumber" class="text-danger"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            <label>Password</label>
+            <input asp-for="Input.Password"
+                   type="password"
+                   class="form-control"
+                   placeholder="Enter your password"
+                   autocomplete="new-password" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <!-- Register Button -->
+        <button type="submit" class="btn register-btn">Register</button>
+
+        <!-- Success / Info Message -->
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="register-message">
+                @Model.Message <br />
+                <a asp-page="/Index">Log in here</a>
+            </div>
+        }
+    </form>
+</div>

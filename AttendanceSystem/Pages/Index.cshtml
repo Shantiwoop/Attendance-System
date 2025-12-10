@@ -1,0 +1,182 @@
+﻿@page
+@model AttendanceSystem.Pages.IndexModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(rgba(0, 100, 0, 0.6), rgba(144, 238, 144, 0.6)), url('/image/cdm.jpg') no-repeat center center fixed;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* ✅ ONE MAIN CONTAINER */
+    .login-container {
+        width: 500px;
+        min-height: 360px;
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        margin-top: 100px; /* ✅ adjust to navbar height */
+    }
+
+
+
+
+    /* ✅ HEADER */
+    .login-header {
+        background-image: linear-gradient(rgba(0, 100, 0, 0.6), rgba(144, 238, 144, 0.6)), url('image/ics.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: white;
+        min-height: 180px; /* ✅ makes container taller */
+        padding: 60px 20px;
+        text-align: center;
+    }
+
+
+        .login-header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            margin-top: 5px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+    /* ✅ BODY */
+    .login-body {
+        padding: 35px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: 600;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 6px;
+        color: #333;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #28a745;
+        }
+
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        background-color: #28a745;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+        .btn-login:hover {
+            background-color: #1e7e34;
+        }
+
+    .text-danger {
+        margin-top: 10px;
+        display: block;
+        font-size: 13px;
+        color: red;
+        text-align: center;
+    }
+
+    /* ✅ REGISTER LINK */
+    .register-text {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+        .register-text a {
+            color: #28a745;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .register-text a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<!-- ✅ ONE CONTAINER ONLY -->
+<div class="login-container">
+    <!-- HEADER -->
+    <div class="login-header">
+        <h1>WELCOME</h1>
+        <p>Visitor System</p>
+    </div>
+
+    <!-- BODY -->
+    <div class="login-body">
+        <form method="post" autocomplete="off">
+            <div class="form-group">
+                <label>Email</label>
+                <input asp-for="Email"
+                       type="text"
+                       class="form-control"
+                       autocomplete="off"
+                       autocorrect="off"
+                       autocapitalize="none"
+                       spellcheck="false"
+                       required />
+
+
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input asp-for="Password"
+                       type="password"
+                       class="form-control"
+                       autocomplete="new-password"
+                       required />
+
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+
+            <button type="submit" class="btn-login">Login</button>
+
+            <span asp-validation-summary="All" class="text-danger"></span>
+
+            <p class="register-text">
+                Don't have an account?
+                <a asp-page="/Students/StudentRegister">Register</a>
+            </p>
+
+        </form>
+    </div>
+</div>
