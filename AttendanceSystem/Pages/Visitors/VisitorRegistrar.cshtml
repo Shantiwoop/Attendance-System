@@ -1,0 +1,193 @@
+﻿@page
+@model AttendanceSystem.Pages.Visitors.VisitorRegistrarModel
+@{
+    ViewData["Title"] = "Visitor";
+}
+
+<div class="registration-container">
+    <div class="registration-card">
+        <header class="header">
+            <h1 class="welcome-text">WELCOME VISITOR</h1>
+        </header>
+
+        <form method="post" class="registration-form">
+            <div class="form-group">
+                <label for="FullName" class="form-label">Full Name:</label>
+                <input type="text" id="FullName" name="FullName" class="form-control" required
+                       placeholder="Enter your full name" />
+                <span class="validation-message" asp-validation-for="FullName"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="Purpose" class="form-label">I Want to:</label>
+                <select id="Purpose" name="Purpose" class="form-control" required>
+                    <option value="" disabled selected>Select a purpose</option>
+                    <option value="Meeting">Attend a meeting</option>
+                    <option value="Delivery">Make a delivery</option>
+                    <option value="Interview">Attend an interview</option>
+                    <option value="Visit">Visit an employee</option>
+                    <option value="Other">Other purpose</option>
+                </select>
+                <span class="validation-message" asp-validation-for="Purpose"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="submit-btn">Submit</button>
+            </div>
+        </form>
+
+        @if (Model.ShowSuccessMessage)
+        {
+            <div class="alert alert-success">
+                Thank you for registering, @Model.FullName! Your visit purpose: @Model.Purpose
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    /* Main layout */
+    .registration-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #f5f7fa;
+        padding: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .registration-card {
+        width: 100%;
+        max-width: 500px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+        border-top: 6px solid #4a6bdf;
+    }
+
+    /* Header styling */
+    .header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .welcome-text {
+        color: #2c3e50;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin: 0;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f2f5;
+    }
+
+    /* Form styling */
+    .registration-form {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-label {
+        color: #3a4a6b;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    .form-control {
+        padding: 14px 16px;
+        border: 2px solid #e1e5eb;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+        color: #333;
+    }
+
+        .form-control:focus {
+            border-color: #4a6bdf;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 107, 223, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: #a0a7b8;
+        }
+
+    select.form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a4a6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        background-size: 18px;
+        padding-right: 45px;
+    }
+
+    /* Button styling */
+    .submit-btn {
+        background-color: #4a6bdf;
+        color: white;
+        border: none;
+        padding: 16px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        margin-top: 10px;
+        letter-spacing: 0.5px;
+    }
+
+        .submit-btn:hover {
+            background-color: #3a5ad9;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+    /* Validation styling */
+    .validation-message {
+        color: #e74c3c;
+        font-size: 14px;
+        margin-top: 5px;
+        min-height: 20px;
+    }
+
+    /* Success message */
+    .alert {
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 25px;
+        text-align: center;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 600px) {
+        .registration-card {
+            padding: 30px 20px;
+        }
+
+        .welcome-text {
+            font-size: 24px;
+        }
+    }
+</style>
