@@ -6,8 +6,10 @@ wwwroot\image\admin-removebg-preview.png
 wwwroot\image\CDM Logo - Light.png
 wwwroot\image\cdm.jpg
 wwwroot\image\download__1_-removebg-preview.png
+wwwroot\image\ics.jpg
 wwwroot\image\LOGO MAP.png
 wwwroot\image\logo.png
+wwwroot\image\student.jpg
 wwwroot\image\uniform.jpg
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
@@ -67,5 +69,4 @@ wwwroot\lib\jquery\dist\jquery.js
 wwwroot\lib\jquery\dist\jquery.min.js
 wwwroot\lib\jquery\dist\jquery.min.map
 wwwroot\lib\jquery\LICENSE.txt
-wwwroot\image\student.jpg
-wwwroot\image\ics.jpg
+wwwroot\css\index.css
