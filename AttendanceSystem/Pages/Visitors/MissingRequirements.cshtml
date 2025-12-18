@@ -1,0 +1,141 @@
+﻿@page
+@model RegisterModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Registrar";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Registrar</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #1f7a3a, #7ee08b);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background-color: #0f6b2f;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+        }
+
+            .navbar a {
+                color: white;
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+                .navbar a:hover {
+                    text-decoration: underline;
+                }
+
+        /* ===== TITLE ===== */
+        .title-box {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+            .title-box h1 {
+                display: inline-block;
+                background-color: #6bb25e;
+                color: white;
+                padding: 15px 60px;
+                border-radius: 8px;
+                font-size: 32px;
+                font-weight: 700;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+
+        /* ===== FORM CARD ===== */
+        .form-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .form-card {
+            background-color: white;
+            width: 600px;
+            padding: 40px 50px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 15px 20px;
+            margin-bottom: 18px;
+            border: none;
+            border-radius: 12px;
+            background-color: #e5e5e5;
+            font-size: 15px;
+        }
+
+            .input-box:focus {
+                outline: none;
+                background-color: #dcdcdc;
+            }
+
+        /* ===== BUTTON ===== */
+        .submit-btn {
+            display: block;
+            margin: 20px auto 0;
+            background-color: #2fa63a;
+            color: white;
+            border: none;
+            padding: 10px 40px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+            .submit-btn:hover {
+                background-color: #259130;
+            }
+
+            .submit-btn:active {
+                transform: scale(0.97);
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <a href="#">About</a>
+        <a href="#">Help</a>
+        <a href="#">Privacy</a>
+    </div>
+
+    <!-- TITLE -->
+    <div class="title-box">
+        <h1>REGISTRAR</h1>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-wrapper">
+        <div class="form-card">
+            <form method="post">
+                <input class="input-box" type="email" placeholder="Email" required />
+                <input class="input-box" type="text" placeholder="Year" required />
+                <input class="input-box" type="text" placeholder="Full Name" required />
+
+                <button class="submit-btn" type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

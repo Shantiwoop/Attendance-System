@@ -1,0 +1,380 @@
+﻿@page
+@model IndexModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Registrar";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar - CDM</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cdm-green: #28a745;
+            --cdm-green-dark: #1e7e34;
+            --cdm-light-bg: #f8fafc;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --card-bg: #ffffff;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Using the gradient and background pattern from your brand identity */
+            background: linear-gradient(135deg, rgba(0, 70, 0, 0.9) 0%, rgba(100, 200, 100, 0.8) 100%), url('/image/cdm.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-main);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: rgba(15, 107, 47, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+            .navbar a {
+                color: white;
+                text-decoration: none;
+                font-weight: 500;
+                font-size: 14px;
+                transition: 0.3s;
+                opacity: 0.9;
+            }
+
+                .navbar a:hover {
+                    opacity: 1;
+                    text-decoration: underline;
+                }
+
+        /* ===== PAGE TITLE ===== */
+        .title-box {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+            .title-box h1 {
+                display: inline-block;
+                background: var(--card-bg);
+                color: var(--cdm-green);
+                padding: 10px 50px;
+                border-radius: 50px;
+                font-size: 28px;
+                font-weight: 800;
+                letter-spacing: 2px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+                margin: 0;
+            }
+
+        /* ===== MAIN LAYOUT ===== */
+        .registration-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 20px 60px;
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 35px 45px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+            /* Corner decoration circle */
+            .card::after {
+                content: '';
+                position: absolute;
+                top: -40px;
+                right: -40px;
+                width: 120px;
+                height: 120px;
+                background: rgba(40, 167, 69, 0.05);
+                border-radius: 50%;
+            }
+
+        .section-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--cdm-green);
+            margin-bottom: 25px;
+            border-left: 4px solid var(--cdm-green);
+            padding-left: 15px;
+            text-transform: uppercase;
+        }
+
+        /* ===== DOCUMENT CHECKBOXES ===== */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-card {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--cdm-light-bg);
+            border: 2px solid #edf2f7;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+            .option-card:hover {
+                border-color: var(--cdm-green);
+                transform: translateX(5px);
+                background: #fff;
+            }
+
+            .option-card input[type="checkbox"] {
+                width: 20px;
+                height: 20px;
+                accent-color: var(--cdm-green);
+                margin-right: 15px;
+                cursor: pointer;
+            }
+
+            .option-card label {
+                font-weight: 600;
+                font-size: 15px;
+                cursor: pointer;
+                flex: 1;
+            }
+
+        /* ===== CUSTOM FILE UPLOAD ===== */
+        .upload-zone {
+            background: var(--cdm-light-bg);
+            border: 2px dashed #cbd5e0;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+            .upload-zone:hover {
+                border-color: var(--cdm-green);
+            }
+
+            .upload-zone label.zone-label {
+                display: block;
+                font-weight: 700;
+                font-size: 14px;
+                margin-bottom: 15px;
+                color: var(--text-main);
+            }
+
+        /* Hide default file input */
+        .hidden-input {
+            display: none;
+        }
+
+        /* Custom Button for "Choose File" */
+        .custom-file-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--cdm-green);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+        }
+
+            .custom-file-btn:hover {
+                background: var(--cdm-green-dark);
+                transform: scale(1.05);
+            }
+
+        .file-status {
+            display: block;
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* ===== COMMENTS & SUBMIT ===== */
+        .comment-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+            .comment-group label {
+                font-weight: 700;
+                font-size: 14px;
+            }
+
+        .comment-area {
+            width: 100%;
+            height: 100px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 12px;
+            font-family: inherit;
+            resize: none;
+            box-sizing: border-box;
+        }
+
+            .comment-area:focus {
+                outline: none;
+                border-color: var(--cdm-green);
+            }
+
+        .submit-btn {
+            background: var(--cdm-green);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+            margin-top: auto;
+        }
+
+            .submit-btn:hover {
+                background: var(--cdm-green-dark);
+                transform: translateY(-3px);
+                box-shadow: 0 15px 30px rgba(40, 167, 69, 0.4);
+            }
+
+        /* Mobile Adjustments */
+        @@media (max-width: 850px) {
+            .main-content {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            .navbar {
+                padding: 15px 20px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#">About</a>
+        <a href="#">Help</a>
+        <a href="#">Privacy Policy</a>
+    </nav>
+
+    <div class="title-box">
+        <h1>REGISTRAR</h1>
+    </div>
+
+    <div class="registration-container">
+        <div class="main-content">
+
+            <div class="card">
+                <div class="section-header">Select Documents</div>
+                <div class="options-group">
+                    <div class="option-card">
+                        <input type="checkbox" id="tor" name="docs" />
+                        <label for="tor">Transcript of Records (TOR)</label>
+                    </div>
+                    <div class="option-card">
+                        <input type="checkbox" id="coe" name="docs" />
+                        <label for="coe">Certificate of Enrollment</label>
+                    </div>
+                    <div class="option-card">
+                        <input type="checkbox" id="goodmoral" name="docs" />
+                        <label for="goodmoral">Certificate of Good Moral</label>
+                    </div>
+                    <div class="option-card">
+                        <input type="checkbox" id="diploma" name="docs" />
+                        <label for="diploma">Diploma</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-header">Submission Details</div>
+
+                <div class="upload-zone">
+                    <label class="zone-label">ATTACHED FILE</label>
+
+                    <input type="file" id="registrarFile" class="hidden-input" onchange="showFileName()" />
+                    <label for="registrarFile" class="custom-file-btn">
+                        <span>📁</span> <span id="btn-text">Choose File</span>
+                    </label>
+
+                    <span id="file-name" class="file-status">No file selected</span>
+                </div>
+
+                <div class="comment-group">
+                    <label>Submission Comment:</label>
+                    <textarea class="comment-area" placeholder="Write any additional notes here..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showFileName() {
+            const fileInput = document.getElementById('registrarFile');
+            const fileNameDisplay = document.getElementById('file-name');
+            const btnText = document.getElementById('btn-text');
+
+            if (fileInput.files.length > 0) {
+                fileNameDisplay.innerText = "Selected: " + fileInput.files[0].name;
+                btnText.innerText = "Change File";
+            } else {
+                fileNameDisplay.innerText = "No file selected";
+                btnText.innerText = "Choose File";
+            }
+        }
+    </script>
+
+</body>
+</html>
