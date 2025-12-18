@@ -1,193 +1,313 @@
 ﻿@page
 @model AttendanceSystem.Pages.Visitors.VisitorRegistrarModel
 @{
-    ViewData["Title"] = "Visitor";
+    ViewData["Title"] = "Visitor Registration";
 }
 
 <div class="registration-container">
     <div class="registration-card">
-        <header class="header">
-            <h1 class="welcome-text">WELCOME VISITOR</h1>
-        </header>
-
-        <form method="post" class="registration-form">
-            <div class="form-group">
-                <label for="FullName" class="form-label">Full Name:</label>
-                <input type="text" id="FullName" name="FullName" class="form-control" required
-                       placeholder="Enter your full name" />
-                <span class="validation-message" asp-validation-for="FullName"></span>
-            </div>
-
-            <div class="form-group">
-                <label for="Purpose" class="form-label">I Want to:</label>
-                <select id="Purpose" name="Purpose" class="form-control" required>
-                    <option value="" disabled selected>Select a purpose</option>
-                    <option value="Meeting">Attend a meeting</option>
-                    <option value="Delivery">Make a delivery</option>
-                    <option value="Interview">Attend an interview</option>
-                    <option value="Visit">Visit an employee</option>
-                    <option value="Other">Other purpose</option>
-                </select>
-                <span class="validation-message" asp-validation-for="Purpose"></span>
-            </div>
-
-            <div class="form-group">
-                <button type="submit" class="submit-btn">Submit</button>
-            </div>
-        </form>
-
-        @if (Model.ShowSuccessMessage)
+        @if (!Model.ShowSuccessMessage)
         {
-            <div class="alert alert-success">
-                Thank you for registering, @Model.FullName! Your visit purpose: @Model.Purpose
+            <header class="header">
+                <div class="icon-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg>
+                </div>
+                <h1 class="welcome-text">Welcome Visitor</h1>
+                <p class="subtitle">Please fill out the form to check-in</p>
+            </header>
+
+            <form method="post" class="registration-form" id="regForm">
+                <div class="form-group">
+                    <label asp-for="FullName" class="form-label">Full Name</label>
+                    <div class="input-wrapper">
+                        <input asp-for="FullName" class="form-control" placeholder="Enter Name" autocomplete="off" />
+                    </div>
+                    <span asp-validation-for="FullName" class="validation-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Purpose" class="form-label">Purpose of Visit</label>
+                    <div class="input-wrapper">
+                        <select asp-for="Purpose" class="form-control">
+                            <option value="" disabled selected>Select a purpose</option>
+                            <option value="Submit">Requirement Submission</option>
+                            <option value="Check">Requirement Status Inquiry</option>
+                        </select>
+                    </div>
+                    <span asp-validation-for="Purpose" class="validation-message"></span>
+                </div>
+
+                <div class="form-group button-container">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span>Submit</span>
+                    </button>
+                </div>
+            </form>
+        }
+        else
+        {
+            <div class="success-state">
+                <div class="success-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#28a745" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <h2 class="success-title">Success!</h2>
+                <p class="success-body">
+                    Thank you, <strong>@Model.FullName</strong>.<br />
+                    Your visit has been recorded.
+                </p>
+                <div class="loader-bar"></div>
+                <p class="redirect-text">Redirecting...</p>
             </div>
+
+            <script>
+                (function () {
+                    const purpose = '@Model.Purpose';
+                    let targetUrl = '/Visitors/ViewVisitorLogs';
+
+                    if (purpose === 'Submit') {
+                        targetUrl = '/Visitors/SubmitRequirements';
+                    } else if (purpose === 'Check') {
+                        targetUrl = '/Visitors/MissingRequirements';
+                    }
+
+                    setTimeout(function () {
+                        window.location.replace(targetUrl);
+                    }, 3000);
+                })();
+            </script>
         }
     </div>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        const form = document.getElementById('regForm');
+        const btn = document.getElementById('submitBtn');
+        if(form) {
+            form.addEventListener('submit', function() {
+                if ($(form).valid()) {
+                    btn.innerHTML = '<span class="spinner"></span> Processing...';
+                    btn.style.opacity = '0.8';
+                    btn.style.pointerEvents = 'none';
+                }
+            });
+        }
+    </script>
 }
 
 <style>
-    /* Main layout */
+    :root {
+        --cdm-green: #28a745;
+        --cdm-green-dark: #1e7e34;
+        --text-main: #2d3748;
+        --text-muted: #718096;
+    }
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, rgba(0, 100, 0, 0.85) 0%, rgba(144, 238, 144, 0.75) 100%), url('/image/cdm.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    /* CENTRALIZED CONTAINER */
     .registration-container {
         display: flex;
         justify-content: center;
-        align-items: center;
+        align-items: center; /* Vertically centers the card */
         min-height: 100vh;
-        background-color: #f5f7fa;
-        padding: 20px;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        width: 100%;
+        padding: 100px 20px 40px 20px; /* Safe gap from navbar */
+        box-sizing: border-box;
     }
 
+    /* THE WHITE CARD */
     .registration-card {
         width: 100%;
-        max-width: 500px;
-        background-color: white;
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        padding: 40px;
-        border-top: 6px solid #4a6bdf;
+        max-width: 600px;
+        background: #ffffff;
+        border-radius: 35px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        padding: 45px 60px;
+        position: relative;
+        overflow: hidden;
+        animation: fadeInUp 0.6s ease-out;
     }
 
-    /* Header styling */
+        /* Top-right decoration */
+        .registration-card::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 150px;
+            height: 150px;
+            background: rgba(40, 167, 69, 0.08);
+            border-radius: 50%;
+        }
+
     .header {
         text-align: center;
         margin-bottom: 30px;
     }
 
-    .welcome-text {
-        color: #2c3e50;
-        font-size: 28px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        margin: 0;
-        padding-bottom: 10px;
-        border-bottom: 2px solid #f0f2f5;
+    .icon-circle {
+        background: var(--cdm-green);
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 15px;
+        box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
     }
 
-    /* Form styling */
+    .welcome-text {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--cdm-green);
+        margin: 0;
+    }
+
+    .subtitle {
+        color: var(--text-muted);
+        font-size: 16px;
+    }
+
     .registration-form {
         display: flex;
         flex-direction: column;
-        gap: 25px;
-    }
-
-    .form-group {
-        display: flex;
-        flex-direction: column;
+        gap: 20px;
     }
 
     .form-label {
-        color: #3a4a6b;
-        font-weight: 600;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--text-main);
         margin-bottom: 8px;
-        font-size: 16px;
+        display: block;
     }
 
+    /* INPUT STYLING */
     .form-control {
-        padding: 14px 16px;
-        border: 2px solid #e1e5eb;
-        border-radius: 8px;
+        width: 100%;
+        padding: 14px 20px;
+        border: 2px solid #e2e8f0;
+        border-radius: 15px;
         font-size: 16px;
-        transition: border-color 0.3s;
-        color: #333;
+        background-color: #f8fafc;
+        transition: 0.3s;
     }
 
         .form-control:focus {
-            border-color: #4a6bdf;
+            border-color: var(--cdm-green);
+            background-color: #fff;
             outline: none;
-            box-shadow: 0 0 0 3px rgba(74, 107, 223, 0.2);
+            box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.1);
         }
 
-        .form-control::placeholder {
-            color: #a0a7b8;
-        }
-
-    select.form-control {
-        appearance: none;
-        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a4a6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-        background-repeat: no-repeat;
-        background-position: right 16px center;
-        background-size: 18px;
-        padding-right: 45px;
+    /* CENTERED BUTTON */
+    .button-container {
+        text-align: center;
+        margin-top: 15px;
     }
 
-    /* Button styling */
     .submit-btn {
-        background-color: #4a6bdf;
+        background: var(--cdm-green);
         color: white;
         border: none;
-        padding: 16px;
-        border-radius: 8px;
+        padding: 16px 60px; /* Wider button */
+        border-radius: 50px;
         font-size: 18px;
-        font-weight: 600;
+        font-weight: 700;
         cursor: pointer;
-        transition: background-color 0.3s, transform 0.2s;
-        margin-top: 10px;
-        letter-spacing: 0.5px;
+        transition: 0.3s;
+        box-shadow: 0 10px 20px rgba(40, 167, 69, 0.25);
+        display: inline-block;
     }
 
         .submit-btn:hover {
-            background-color: #3a5ad9;
+            background: var(--cdm-green-dark);
             transform: translateY(-2px);
         }
 
-        .submit-btn:active {
-            transform: translateY(0);
-        }
-
-    /* Validation styling */
-    .validation-message {
-        color: #e74c3c;
-        font-size: 14px;
-        margin-top: 5px;
-        min-height: 20px;
-    }
-
-    /* Success message */
-    .alert {
-        padding: 15px;
-        border-radius: 8px;
-        margin-top: 25px;
+    /* SUCCESS STATE */
+    .success-state {
         text-align: center;
     }
 
-    .alert-success {
-        background-color: #d4edda;
-        color: #155724;
-        border: 1px solid #c3e6cb;
+    .success-title {
+        color: var(--cdm-green);
+        font-size: 30px;
+        font-weight: 800;
     }
 
-    /* Responsive adjustments */
-    @@media (max-width: 600px) {
-        .registration-card {
-            padding: 30px 20px;
+    .loader-bar {
+        height: 5px;
+        width: 100%;
+        background: #eee;
+        border-radius: 10px;
+        margin: 20px 0;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .loader-bar::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--cdm-green);
+            animation: load 3s forwards;
         }
 
-        .welcome-text {
-            font-size: 24px;
+    @@keyframes load {
+        to {
+            width: 100%;
         }
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 0.8s linear infinite;
+        display: inline-block;
+        margin-right: 8px;
+    }
+
+    @@keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .validation-message {
+        color: #e53e3e;
+        font-size: 13px;
+        margin-top: 5px;
+        display: block;
     }
 </style>

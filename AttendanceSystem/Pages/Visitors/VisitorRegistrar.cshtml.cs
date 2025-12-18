@@ -29,9 +29,10 @@ namespace AttendanceSystem.Pages.Visitors
             {
                 return Page();
             }
-
-            ShowSuccessMessage = true;
-            return Page();
+            {
+                ShowSuccessMessage = true;
+                return Page();
+            }
         }
     }
 }
