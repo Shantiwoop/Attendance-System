@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AttendanceSystem.Models
 {
@@ -9,16 +8,21 @@ namespace AttendanceSystem.Models
         [Key]
         public int Id { get; set; }
 
-        [ForeignKey("Student")]
-        public int? StudentId { get; set; }
-        
+        // Idagdag itong StudentId para sa mapping
+        public int StudentId { get; set; }
 
+        // Idagdag itong Date para sa filtering
+        public DateTime Date { get; set; }
+
+        public string StudentNumber { get; set; } = string.Empty;
         public string FullName { get; set; } = string.Empty;
+        public DateTime TimeIn { get; set; }
+        public string DateString { get; set; } = string.Empty;
 
-        public string Status { get; set; } = string.Empty; // ✅ Present / Absent
+        public string? Status { get; set; }
+        public string? Remarks { get; set; }
 
-        public DateTime Date { get; set; } = DateTime.Now;
-
-        public Student? Student { get; set; }
+        // Navigation Property para mawala ang error sa Line 106
+        public virtual Student? Student { get; set; }
     }
 }

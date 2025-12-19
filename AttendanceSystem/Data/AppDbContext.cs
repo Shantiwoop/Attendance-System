@@ -1,6 +1,7 @@
 ﻿using AttendanceSystem.Models;
 using Microsoft.EntityFrameworkCore;
 
+
 namespace AttendanceSystem.Data
 {
     public class AppDbContext : DbContext

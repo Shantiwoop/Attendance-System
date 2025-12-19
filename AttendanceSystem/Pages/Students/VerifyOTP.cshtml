@@ -1,0 +1,39 @@
+﻿@page
+@model AttendanceSystem.Pages.Students.VerifyOTPModel
+@{
+    ViewData["Title"] = "Email Verification";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card p-4 shadow-lg" style="width: 400px; border-radius: 15px; border: none;">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-success">Verify Your Email</h2>
+            <p class="text-muted">Paki-check ang iyong email para sa 6-digit verification code.</p>
+        </div>
+
+        <form method="post">
+            @* Itatago natin ang email dito para ma-pass sa backend *@
+            <input type="hidden" asp-for="Email" />
+
+            <div class="mb-3 text-center">
+                <label class="form-label fw-semibold">Enter 6-Digit OTP</label>
+                <input asp-for="OtpInput" class="form-control form-control-lg text-center fw-bold"
+                       placeholder="000000" maxlength="6" required
+                       style="letter-spacing: 8px; font-size: 1.5rem; border-color: #198754;" />
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Verify and Register</button>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert alert-danger mt-3 text-center py-2">
+                <small>@Model.Message</small>
+            </div>
+        }
+
+        <div class="text-center mt-3">
+            <a asp-page="/Students/StudentRegister" class="text-decoration-none text-muted small">Mali ang email? Balik sa Register</a>
+        </div>
+    </div>
+</div>

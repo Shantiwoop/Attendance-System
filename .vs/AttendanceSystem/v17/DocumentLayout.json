@@ -1,0 +1,296 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|Solution Items{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\,gitignore.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|Solution Items{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|solutionrelative:,gitignore.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\pages\\attendance\\markattendance.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\pages\\attendance\\markattendance.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\pages\\students\\studentlogin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\pages\\students\\studentlogin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\pages\\students\\studentregister.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\pages\\students\\studentregister.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\pages\\students\\verifyotp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\pages\\students\\verifyotp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Migrations\\20251219063910_InitialSetup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:AttendanceSystem\\Migrations\\20251219063910_InitialSetup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Migrations\\20251219063230_SyncStudentFields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:AttendanceSystem\\Migrations\\20251219063230_SyncStudentFields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\pages\\attendance\\markattendance.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\pages\\attendance\\markattendance.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\models\\attendancerecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\models\\attendancerecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\pages\\students\\studentlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\pages\\students\\studentlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\pages\\students\\studentlist.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\pages\\students\\studentlist.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\pages\\students\\verifyotp.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\pages\\students\\verifyotp.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Migrations\\20251219054644_FinalizeStudentSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:AttendanceSystem\\Migrations\\20251219054644_FinalizeStudentSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|c:\\users\\akosi\\onedrive\\desktop\\backburner\\attendancesystem\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F7250CF-9FA9-4AF7-B947-46ED492733A9}|AttendanceSystem\\AttendanceSystem.csproj|solutionrelative:attendancesystem\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": ",gitignore.txt",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\,gitignore.txt",
+              "RelativeDocumentMoniker": ",gitignore.txt",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\,gitignore.txt",
+              "RelativeToolTip": ",gitignore.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-12-19T07:23:32.418Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MarkAttendance.cshtml",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Attendance\\MarkAttendance.cshtml",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Pages\\Attendance\\MarkAttendance.cshtml",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Attendance\\MarkAttendance.cshtml",
+              "RelativeToolTip": "AttendanceSystem\\Pages\\Attendance\\MarkAttendance.cshtml",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAgwFUAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-19T06:24:34.788Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "StudentList.cshtml",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\StudentList.cshtml",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Pages\\Students\\StudentList.cshtml",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\StudentList.cshtml",
+              "RelativeToolTip": "AttendanceSystem\\Pages\\Students\\StudentList.cshtml",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAkwKEAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-19T06:12:47.125Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "StudentList.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\StudentList.cshtml.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Pages\\Students\\StudentList.cshtml.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\StudentList.cshtml.cs",
+              "RelativeToolTip": "AttendanceSystem\\Pages\\Students\\StudentList.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T06:12:01.887Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "VerifyOTP.cshtml",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\VerifyOTP.cshtml",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Pages\\Students\\VerifyOTP.cshtml",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\VerifyOTP.cshtml",
+              "RelativeToolTip": "AttendanceSystem\\Pages\\Students\\VerifyOTP.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-19T05:56:49.814Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "StudentRegister.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\StudentRegister.cshtml.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Pages\\Students\\StudentRegister.cshtml.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\StudentRegister.cshtml.cs",
+              "RelativeToolTip": "AttendanceSystem\\Pages\\Students\\StudentRegister.cshtml.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAmwFUAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T04:56:08.229Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "StudentLogin.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\StudentLogin.cshtml.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Pages\\Students\\StudentLogin.cshtml.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\StudentLogin.cshtml.cs",
+              "RelativeToolTip": "AttendanceSystem\\Pages\\Students\\StudentLogin.cshtml.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAswD8AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T05:25:57.277Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Student.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Models\\Student.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Models\\Student.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Models\\Student.cs",
+              "RelativeToolTip": "AttendanceSystem\\Models\\Student.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T04:59:33.38Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "20251219063910_InitialSetup.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Migrations\\20251219063910_InitialSetup.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Migrations\\20251219063910_InitialSetup.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Migrations\\20251219063910_InitialSetup.cs",
+              "RelativeToolTip": "AttendanceSystem\\Migrations\\20251219063910_InitialSetup.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T06:39:11.21Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MarkAttendance.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Attendance\\MarkAttendance.cshtml.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Pages\\Attendance\\MarkAttendance.cshtml.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Attendance\\MarkAttendance.cshtml.cs",
+              "RelativeToolTip": "AttendanceSystem\\Pages\\Attendance\\MarkAttendance.cshtml.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAYwFQAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T06:24:47.644Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "20251219063230_SyncStudentFields.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Migrations\\20251219063230_SyncStudentFields.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Migrations\\20251219063230_SyncStudentFields.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Migrations\\20251219063230_SyncStudentFields.cs",
+              "RelativeToolTip": "AttendanceSystem\\Migrations\\20251219063230_SyncStudentFields.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T06:32:30.907Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AttendanceRecord.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Models\\AttendanceRecord.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Models\\AttendanceRecord.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Models\\AttendanceRecord.cs",
+              "RelativeToolTip": "AttendanceSystem\\Models\\AttendanceRecord.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T06:02:04.522Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "VerifyOTP.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\VerifyOTP.cshtml.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Pages\\Students\\VerifyOTP.cshtml.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Pages\\Students\\VerifyOTP.cshtml.cs",
+              "RelativeToolTip": "AttendanceSystem\\Pages\\Students\\VerifyOTP.cshtml.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwDkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T05:58:33.27Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Services\\EmailService.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Services\\EmailService.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Services\\EmailService.cs",
+              "RelativeToolTip": "AttendanceSystem\\Services\\EmailService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T05:09:18.458Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "20251219054644_FinalizeStudentSystem.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Migrations\\20251219054644_FinalizeStudentSystem.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Migrations\\20251219054644_FinalizeStudentSystem.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Migrations\\20251219054644_FinalizeStudentSystem.cs",
+              "RelativeToolTip": "AttendanceSystem\\Migrations\\20251219054644_FinalizeStudentSystem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T05:46:44.523Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "AttendanceSystem\\Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\akosi\\OneDrive\\Desktop\\backburner\\AttendanceSystem\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "AttendanceSystem\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T05:05:04.678Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

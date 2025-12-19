@@ -1,5 +1,5 @@
 ﻿@page
-@model AttendanceSystem.Pages.Students.StudentsListModel
+@model AttendanceSystem.Pages.Students.StudentListModel
 @{
     ViewData["Title"] = "Student List";
 }
@@ -174,11 +174,12 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var s in Model.Students)
+                @foreach (var s in Model.AttendanceList)
                 {
                     <tr>
                         <td>@s.StudentNumber</td>
                         <td>@s.FullName</td>
+                        <td>@s.TimeIn.ToString("hh:mm tt")</td>
                     </tr>
                 }
             </tbody>
